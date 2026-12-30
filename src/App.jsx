@@ -24,8 +24,6 @@ const VERDICTS = game.verdicts
 const IMAGES = game.images
 const SAVE_KEY = META.saveKey
 const DECISION_LETTERS = ['a', 'b', 'c', 'd', 'e']
-// Home timeline (the Flashpoint landing page) — exit link at chapter/game end.
-const TIMELINE_URL = 'https://flashpointhistory.com'
 
 // Chapter-select metadata derived from the chapters themselves.
 const ALL_CHAPTER_META = CHAPTERS.map(c => ({ id: c.id, title: c.title, subtitle: c.subtitle }))
@@ -505,7 +503,6 @@ function ChapterEnd({ chapter, onHub }) {
         <button className="btn btn-primary" onClick={onHub}>
           {chapter.id < CHAPTERS.length ? 'Next Chapter →' : 'Final Verdict →'}
         </button>
-        <a className="btn btn-secondary" href={TIMELINE_URL}>↩ Flashpoint Timeline</a>
       </div>
     </div>
   )
@@ -543,7 +540,6 @@ function VerdictScreen({ meters, onHub }) {
       </p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
         <button className="btn btn-secondary" onClick={onHub}>Back to Chapter Select</button>
-        <a className="btn btn-primary" href={TIMELINE_URL}>↩ All Flashpoint Games</a>
       </div>
     </div>
   )
